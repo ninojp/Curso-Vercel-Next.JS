@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso Next.js Vercel</title>
+</head>
+
+<!-- Nos captulos anteriores o conteudo inicial, básico e teórico por isso não foi transcrito -->
+
+<body>
+    <div id="app"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel">
+        // <script type="text/jsx">
+        const app = document.getElementById('app');
+        const root = ReactDOM.createRoot(app);
+        //----------------------------------------------------
+        function Header({ titulo }) {
+            // console.log(titulo);
+            return (<h1>{titulo ? titulo : 'Titulo Padrão'}</h1>);
+        };
+        //====================================================================
+        //No React, os nomes de eventos são escritos em camelCased. O onClick evento é um dos muitos eventos possíveis que você pode
+        //usar para responder à interação do usuário. Por exemplo, você pode usá-lo onChange para campos de entrada ou onSubmit formulários.
+        function HomePage() {
+            const names = ['Nino', 'Edenilson','Ada Lovelace', 'Grace Hopper', 'Margaret Hamilton'];
+            const [likes, setLikes] = React.useState(0);
+            function handlerClick() {
+                console.log(`Foi clicado! Contando(${likes})`);
+                setLikes(likes + 1);
+            };
+            return (
+                <div>
+                    <Header titulo='paiProps-->childrenRecebProps' />
+                    <ul>
+                        {names.map((nome)=>(
+                            <li key={nome}>{nome}</li>
+                        ))}
+                    </ul>
+                    
+                    <button onClick={handlerClick}>Like({likes})</button>
+                </div>
+            );
+        };
+        root.render(<HomePage />)
+    </script>
+</body>
+
+</html>
